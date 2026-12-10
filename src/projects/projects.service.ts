@@ -11,7 +11,11 @@ import { paginationMeta } from '../common/utils/paginate';
 export class ProjectsService {
   constructor(@InjectRepository(Project) private readonly repo: Repository<Project>, @InjectRepository(Team) private readonly teams: Repository<Team>) {}
   private async parent(teamId: number) { const t=await this.teams.findOne({where:{id:teamId}}); if(!t) throw new NotFoundException(`Team with id ${teamId} not found`); return t; }
-  async create(teamId: number, dto: CreateProjectDto) { await this.parent(teamId); return this.repo.save(this.repo.create({...dto, team_id:teamId})); }
+  async create(teamId: number, dto: CreateProjectDto) {
+    await this.parent(teamId);
+    const project = this.repo.create({ name: dto.name, description: dto.description, team_id: teamId });
+    return this.repo.save(project);
+  }
   async findAll(teamId: number, q: PaginationQueryDto) {
     await this.parent(teamId);
     const [data,total]=await this.repo.findAndCount({where:{team_id:teamId},skip:(q.page-1)*q.limit,take:q.limit,order:{id:'ASC'}});

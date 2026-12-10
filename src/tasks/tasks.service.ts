@@ -21,7 +21,16 @@ export class TasksService {
   }
   async create(projectId:number,dto:CreateTaskDto) {
     const p=await this.project(projectId); await this.validateAssignee(dto.assigned_member_id,p.team_id);
-    return this.repo.save(this.repo.create({...dto,project_id:projectId}));
+    const task = this.repo.create({
+      title: dto.title,
+      description: dto.description,
+      status: dto.status,
+      priority: dto.priority,
+      due_date: dto.due_date,
+      assigned_member_id: dto.assigned_member_id,
+      project_id: projectId,
+    });
+    return this.repo.save(task);
   }
   async findAll(projectId:number,q:FindTasksQueryDto) {
     await this.project(projectId);

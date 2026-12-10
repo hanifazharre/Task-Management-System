@@ -20,7 +20,8 @@ export class MembersService {
   async create(teamId:number,dto:CreateMemberDto) {
     await this.parent(teamId);
     if(await this.repo.findOne({where:{email:dto.email}})) throw new ConflictException('Email already registered');
-    return this.repo.save(this.repo.create({...dto,team_id:teamId}));
+    const member = this.repo.create({ name: dto.name, email: dto.email, role: dto.role, team_id: teamId });
+    return this.repo.save(member);
   }
   async findAll(teamId:number,q:FindMembersQueryDto) {
     await this.parent(teamId);

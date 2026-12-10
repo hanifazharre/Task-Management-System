@@ -16,7 +16,8 @@ export class CommentsService {
     const member=await this.members.findOne({where:{id:dto.member_id}});
     if(!member) throw new NotFoundException(`Member with id ${dto.member_id} not found`);
     if(member.team_id!==task.project.team_id) throw new BadRequestException('Comment author must belong to the project team');
-    return this.repo.save(this.repo.create({...dto,task_id:taskId}));
+    const comment = this.repo.create({ content: dto.content, member_id: dto.member_id, task_id: taskId });
+    return this.repo.save(comment);
   }
   async findAll(taskId:number,q:PaginationQueryDto) {
     if(!await this.tasks.findOne({where:{id:taskId}})) throw new NotFoundException(`Task with id ${taskId} not found`);

@@ -10,7 +10,13 @@ export class BooksService {
   constructor(@InjectRepository(Book) private readonly repo: Repository<Book>) {}
 
   create(dto: CreateBookDto) {
-    return this.repo.save(this.repo.create({ ...dto, author: dto.author ?? null, price: dto.price.toFixed(2) }));
+    const book = this.repo.create({
+      title: dto.title,
+      author: dto.author ?? null,
+      price: dto.price.toFixed(2),
+      stock: dto.stock,
+    });
+    return this.repo.save(book);
   }
 
   findAll() {
