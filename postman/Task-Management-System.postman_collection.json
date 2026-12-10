@@ -1,0 +1,291 @@
+{
+  "info": {
+    "_postman_id": "7e9a5c51-b4f4-4c9d-bc3d-3c2a45ccf101",
+    "name": "Task Management System API",
+    "description": "Collection for the NestJS Task Management API running on Docker.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
+    { "key": "teamId", "value": "1" },
+    { "key": "projectId", "value": "1" },
+    { "key": "memberId", "value": "1" },
+    { "key": "taskId", "value": "1" },
+    { "key": "bookId", "value": "1" },
+    { "key": "orderId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Get API status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "Create team",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Backend Team\",\n  \"description\": \"Tim pengembang backend\"\n}" },
+            "url": "{{baseUrl}}/teams"
+          },
+          "response": []
+        },
+        {
+          "name": "List teams",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/teams?page=1&limit=10" },
+          "response": []
+        },
+        {
+          "name": "Get team",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}" },
+          "response": []
+        },
+        {
+          "name": "Update team",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Tim backend diperbarui\"\n}" },
+            "url": "{{baseUrl}}/teams/{{teamId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete team",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Task Management API\",\n  \"description\": \"Pengembangan REST API manajemen tugas\"\n}" },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects"
+          },
+          "response": []
+        },
+        {
+          "name": "List projects",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}/projects?page=1&limit=10" },
+          "response": []
+        },
+        {
+          "name": "Get project",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}" },
+          "response": []
+        },
+        {
+          "name": "Update project",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Project API diperbarui\"\n}" },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete project",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Create member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"role\": \"manager\"\n}" },
+            "url": "{{baseUrl}}/teams/{{teamId}}/members"
+          },
+          "response": []
+        },
+        {
+          "name": "List members",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}/members?page=1&limit=10" },
+          "response": []
+        },
+        {
+          "name": "Get member",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}/members/{{memberId}}" },
+          "response": []
+        },
+        {
+          "name": "Update member",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"role\": \"admin\"\n}" },
+            "url": "{{baseUrl}}/teams/{{teamId}}/members/{{memberId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete member",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/teams/{{teamId}}/members/{{memberId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create task",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Membuat endpoint login\",\n  \"description\": \"Menyusun endpoint autentikasi\",\n  \"status\": \"todo\",\n  \"priority\": \"high\",\n  \"due_date\": \"2026-12-31\",\n  \"assigned_member_id\": {{memberId}}\n}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/tasks"
+          },
+          "response": []
+        },
+        {
+          "name": "List tasks",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/projects/{{projectId}}/tasks?page=1&limit=10" },
+          "response": []
+        },
+        {
+          "name": "Get task",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}" },
+          "response": []
+        },
+        {
+          "name": "Update task",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"in_progress\"\n}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Assign task",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"assigned_member_id\": {{memberId}}\n}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}/assign"
+          },
+          "response": []
+        },
+        {
+          "name": "Unassign task",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"assigned_member_id\": null\n}" },
+            "url": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}/assign"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete task",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/projects/{{projectId}}/tasks/{{taskId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Create comment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"content\": \"Pekerjaan siap untuk direview.\",\n  \"member_id\": {{memberId}}\n}" },
+            "url": "{{baseUrl}}/tasks/{{taskId}}/comments"
+          },
+          "response": []
+        },
+        {
+          "name": "List comments",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/tasks/{{taskId}}/comments?page=1&limit=10" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Create book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"price\": 125000,\n  \"stock\": 20\n}" },
+            "url": "{{baseUrl}}/books"
+          },
+          "response": []
+        },
+        { "name": "List books", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/books" }, "response": [] },
+        { "name": "Get book", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/books/{{bookId}}" }, "response": [] },
+        {
+          "name": "Update book",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"stock\": 15\n}" },
+            "url": "{{baseUrl}}/books/{{bookId}}"
+          },
+          "response": []
+        },
+        { "name": "Delete book", "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/books/{{bookId}}" }, "response": [] }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customer_name\": \"Andi\",\n  \"customer_phone\": \"081234567890\",\n  \"items\": [\n    {\n      \"book_id\": {{bookId}},\n      \"quantity\": 2\n    }\n  ],\n  \"payment\": {\n    \"method\": \"cash\",\n    \"amount_paid\": 300000\n  }\n}" },
+            "url": "{{baseUrl}}/orders"
+          },
+          "response": []
+        },
+        { "name": "List orders", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/orders" }, "response": [] },
+        { "name": "Get order", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/orders/{{orderId}}" }, "response": [] }
+      ]
+    }
+  ]
+}
